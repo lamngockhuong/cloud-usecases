@@ -128,11 +128,33 @@ Worth revisiting with real content, since it trades recall against precision.
 
 Target: **<https://cloud.khuong.dev>**
 
-Vercel, via `.github/workflows/deploy.yml` on push to `main`. Requires
-`VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as repository secrets.
+Vercel, via its native Git integration — a push to `main` deploys. There is no deploy
+workflow in this repository, and no `VERCEL_*` secrets are needed. Vercel is used
+because it runs Next middleware natively; see the `output: 'export'` note above.
 
-Vercel is chosen because it runs Next middleware natively — see the
-`output: 'export'` note above.
+### How deploys stay gated
+
+Vercel's Git integration builds on the push webhook and **does not wait for GitHub
+checks**. So the gates are not enforced by deploy ordering — they are enforced by
+branch protection on `main`:
+
+- `gates` is a **required status check**, so nothing reaches `main` without passing
+  all six.
+- A pull request is required, force-pushes and branch deletion are blocked, and the
+  rules **apply to administrators too**.
+
+That is stronger than gating the deploy step would be: a required check cannot be
+sidestepped by pushing straight to `main`, whereas a workflow ordering can.
+
+**If you relax any of those settings, deploys stop being gated.** Vercel will publish
+whatever lands on `main`, including content that fails schema, citation or
+verification checks.
+
+The monthly `rot-check` covers the other direction — content that was valid at merge
+time but whose cited vendor pages have since moved. It opens an issue rather than
+redeploying, since nothing has changed on `main`.
+
+### Phase 7 obligations
 
 Two things Phase 7 must keep consistent with the code as it already stands:
 
