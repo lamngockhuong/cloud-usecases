@@ -126,7 +126,7 @@ Worth revisiting with real content, since it trades recall against precision.
 
 ## Deployment
 
-Vercel, via `.github/workflows/deploy.yml` on push to `master`. Requires
+Vercel, via `.github/workflows/deploy.yml` on push to `main`. Requires
 `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as repository secrets.
 
 Vercel is chosen because it runs Next middleware natively — see the
