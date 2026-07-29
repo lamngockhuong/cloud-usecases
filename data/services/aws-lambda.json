@@ -1,0 +1,45 @@
+{
+  "id": "aws-lambda",
+  "provider": "aws",
+  "name": "AWS Lambda",
+  "category": "compute-serverless",
+  "summary": "Runs a function in response to an event without any server to provision. Billed per request and per GB-second of execution, scaling to zero when idle.",
+  "equivalents": [
+    {
+      "serviceId": "gcp-cloud-run",
+      "caveat": "Cloud Run allows a request timeout up to 60 minutes (3,600 seconds) against Lambda's hard 15-minute (900 second) ceiling, so a long-running transcode or batch job that must be split into steps on Lambda often runs unchanged on Cloud Run.",
+      "citation": "https://docs.cloud.google.com/run/docs/configuring/request-timeout"
+    }
+  ],
+  "limits": [
+    {
+      "claim": "Function timeout is capped at 900 seconds (15 minutes) and cannot be increased",
+      "citation": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+    },
+    {
+      "claim": "Memory is configurable from 128 MB to 10,240 MB in 1 MB increments, and CPU is allocated in proportion — at 1,769 MB a function has the equivalent of one vCPU",
+      "citation": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+    },
+    {
+      "claim": "The /tmp directory provides between 512 MB and 10,240 MB of ephemeral storage, configurable in 1 MB increments",
+      "citation": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+    },
+    {
+      "claim": "Asynchronous invocation payloads are limited to 1 MB, while synchronous request and response payloads are 6 MB each",
+      "citation": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+    },
+    {
+      "claim": "Default concurrent executions per Region is 1,000, and each function scales by 1,000 execution environments every 10 seconds",
+      "citation": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+    }
+  ],
+  "pricingModel": {
+    "summary": "Per request plus GB-seconds of execution time, where GB-seconds are duration multiplied by configured memory. Raising memory therefore raises the per-millisecond rate but often shortens duration, so cost is not monotonic in memory.",
+    "citation": "https://aws.amazon.com/lambda/pricing/"
+  },
+  "citations": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+  ]
+}

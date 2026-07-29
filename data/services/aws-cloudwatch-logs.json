@@ -1,0 +1,35 @@
+{
+  "id": "aws-cloudwatch-logs",
+  "provider": "aws",
+  "name": "Amazon CloudWatch Logs",
+  "category": "logging",
+  "summary": "Where Lambda writes its stdout, stderr and per-invocation reports without any configuration. The default answer to why a function failed, and the reason an unconfigured retention policy quietly accrues cost.",
+  "equivalents": [],
+  "limits": [
+    {
+      "claim": "Maximum log event size is 1,024 KB and cannot be increased",
+      "citation": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch_limits_cwl.html"
+    },
+    {
+      "claim": "Maximum batch size for a PutLogEvents request is 1 MB",
+      "citation": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch_limits_cwl.html"
+    },
+    {
+      "claim": "PutLogEvents is throttled at 5,000 requests per second per account per Region by default",
+      "citation": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch_limits_cwl.html"
+    },
+    {
+      "claim": "A log group can hold at most 5 subscription filters (2 in il-central-1) and 100 metric filters",
+      "citation": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch_limits_cwl.html"
+    }
+  ],
+  "pricingModel": {
+    "summary": "Per GB ingested, plus per GB-month of stored logs, plus charges for querying. Log groups default to never expiring, so storage cost grows without limit until a retention policy is set — the most common avoidable bill on a serverless pipeline.",
+    "citation": "https://aws.amazon.com/cloudwatch/pricing/"
+  },
+  "citations": [
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html",
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch_limits_cwl.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html"
+  ]
+}

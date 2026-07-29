@@ -1,0 +1,65 @@
+name: Deploy
+
+# Runs only after Gates has passed on this ref. `workflow_run` is what makes the
+# dependency real: a plain `on: push` job would race the gates and could publish
+# content that failed schema, citation or verification checks.
+on:
+  workflow_run:
+    workflows: [Gates]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push supersedes an in-flight older one.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Only deploy a green Gates run. `workflow_run` fires on completion regardless of
+    # outcome, so the conclusion must be checked explicitly — without this the
+    # dependency would be decorative.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # workflow_run checks out the default branch by default; pin to the exact
+          # commit the gates actually validated.
+          ref: ${{ github.event.workflow_run.head_sha || github.ref }}
+
+      # Reads the version from `packageManager` in package.json, so CI and local
+      # can never drift apart.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # `--frozen-lockfile` fails on a stale lockfile rather than silently
+      # resolving different versions than the ones committed.
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Typecheck, lint, tests and the content gates all ran in the Gates workflow
+      # this job depends on — repeating them here would only slow the deploy.
+      - name: Build
+        run: pnpm build
+
+      # NOTE: `output: 'export'` is deliberately NOT set — Fumadocs i18n routing
+      # needs `proxy.ts` middleware, which static export cannot run. Vercel is
+      # used because it supports Next middleware natively with no adapter.
+      - name: Deploy to Vercel
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: '--prod'

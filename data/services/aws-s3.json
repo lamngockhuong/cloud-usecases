@@ -1,0 +1,46 @@
+{
+  "id": "aws-s3",
+  "provider": "aws",
+  "name": "Amazon S3",
+  "category": "storage-object",
+  "summary": "Object storage for arbitrary files, addressed by bucket and key. The default durable landing place for uploads, backups and static assets on AWS.",
+  "equivalents": [
+    {
+      "serviceId": "gcp-cloud-storage",
+      "caveat": "A single Cloud Storage object caps at 5 TiB, whereas an S3 object uploaded via multipart reaches 50 TB — roughly a 10x difference that decides whether large media masters or database snapshots can be stored as one object at all.",
+      "citation": "https://docs.cloud.google.com/storage/quotas"
+    },
+    {
+      "serviceId": "azure-blob-storage",
+      "caveat": "An Azure block blob reaches about 190.7 TiB (50,000 blocks x 4,000 MiB), far above S3's 50 TB, but a single Put Blob write is capped at 5,000 MiB against S3's 5 GB single PUT — so Azure holds larger objects while both force chunking at a similar per-request size.",
+      "citation": "https://learn.microsoft.com/en-us/azure/storage/blobs/scalability-targets"
+    }
+  ],
+  "limits": [
+    {
+      "claim": "A single PUT operation can upload an object up to 5 GB; anything larger requires multipart upload",
+      "citation": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html"
+    },
+    {
+      "claim": "Multipart upload supports a single object from 5 MB up to 50 TB",
+      "citation": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html"
+    },
+    {
+      "claim": "Uploads through the S3 console are limited to 160 GB per file",
+      "citation": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html"
+    },
+    {
+      "claim": "Event notifications are delivered at least once and are not guaranteed to arrive in the order the events occurred, so consumers must tolerate duplicates and reordering",
+      "citation": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html"
+    }
+  ],
+  "pricingModel": {
+    "summary": "Per-GB-month of stored data by storage class, plus per-request charges that differ for PUT/COPY/POST/LIST versus GET, plus data transfer out to the internet. Requests are often the surprise on small-object workloads.",
+    "citation": "https://aws.amazon.com/s3/pricing/"
+  },
+  "citations": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+  ]
+}
