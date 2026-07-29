@@ -1,0 +1,22 @@
+{
+  "$comment": [
+    "Hosts a citation URL may point at. This is a SECURITY control, not just a quality one:",
+    "it prevents a future outside PR from injecting attacker-controlled links into content the",
+    "site presents as authoritative, and it blocks hallucinated domains offline with no network.",
+    "",
+    "Read by BOTH lib/schema/citation-url.ts (build + app) and Phase 3's Gate 3, so the list",
+    "lives in exactly one place. Keep it minimal and vendor-official — every addition widens",
+    "what the project will vouch for.",
+    "",
+    "Note: cloud.google.com now 301-redirects to docs.cloud.google.com, so both are listed."
+  ],
+  "hosts": [
+    "docs.aws.amazon.com",
+    "aws.amazon.com",
+    "calculator.aws",
+    "cloud.google.com",
+    "docs.cloud.google.com",
+    "learn.microsoft.com",
+    "azure.microsoft.com"
+  ]
+}
