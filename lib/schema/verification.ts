@@ -74,7 +74,7 @@ export const verificationSchema = z
      * prose on a verified page demotes it to `draft`, and if such demotions
      * counted toward the draft ratio, fixing a typo on two verified pages could
      * push the count over the limit and make the typo fix itself unmergeable.
-     * Gate 6 counts only never-verified drafts. See red-team finding #3.
+     * Gate 6 counts only never-verified drafts.
      */
     previouslyVerified: z.boolean().default(false),
     /**

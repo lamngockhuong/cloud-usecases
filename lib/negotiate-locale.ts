@@ -11,7 +11,7 @@ const SUPPORTED: readonly Language[] = i18n.languages;
 /**
  * Locale served to a visitor whose `Accept-Language` matches neither VI nor EN.
  *
- * DECISION (phase-01 step 15, resolving red-team finding #6): **English**.
+ * DECISION: **English**.
  *
  * Fumadocs' own middleware falls back to `defaultLanguage`, which is `'vi'` here
  * — but an unmatched visitor is by definition not Vietnamese-preferring, and a

@@ -44,7 +44,7 @@ describe('computeVerifiedHashFrom', () => {
    * THE test. Development happens on Windows, CI on Linux. Without line-ending
    * normalization the same content hashes differently in each environment, and
    * Gate 4 fails on every use case in CI while passing locally — which presents as
-   * a broken gate rather than a line-ending bug. See red-team finding #1.
+   * a broken gate rather than a line-ending bug.
    */
   it('produces an identical hash for CRLF and LF content', () => {
     const lf = computeVerifiedHashFrom({ useCaseJson: USE_CASE, viProse: PROSE });

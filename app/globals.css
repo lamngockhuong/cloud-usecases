@@ -19,7 +19,7 @@
  * system to keep in sync.
  *
  * Changing a value here must visibly move both a shell page and a docs page.
- * That check is the proof the two surfaces share one theme (phase-01 step 13).
+ * That check is the proof the two surfaces share one theme.
  */
 @theme {
   /* Typography — set from next/font in app/[lang]/layout.tsx.

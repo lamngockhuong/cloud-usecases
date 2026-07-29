@@ -97,7 +97,7 @@ describe('Gate 6 — draft ratio', () => {
   });
 
   /**
-   * The red-team #3 deadlock. Editing prose on verified pages demotes them (Gate 4);
+   * The Gate 4 / Gate 6 deadlock. Editing prose on verified pages demotes them (Gate 4);
    * if those demotions counted toward the ratio, a typo fix would be unmergeable.
    */
   it('does NOT fail when every verified page was auto-demoted by Gate 4', async () => {

@@ -18,7 +18,7 @@ import policy from '@/config/content-policy.json';
  * content changed — they are edits in flight, not backlog. Counting them would create
  * a deadlock: fix a typo on two verified pages, Gate 4 demotes both, the ratio trips,
  * and the typo fix itself becomes unmergeable. The brake would fire on exactly the
- * behaviour it should encourage. See red-team finding #3.
+ * behaviour it should encourage.
  */
 interface RawUseCase {
   verification?: {

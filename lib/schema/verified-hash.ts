@@ -22,7 +22,7 @@ import path from 'node:path';
  *   Without it the same content hashes differently in each environment and Gate 4
  *   fails on every file in CI while passing locally — presenting as a broken gate
  *   rather than a line-ending bug. `.gitattributes` handles the repo side; this
- *   handles the read side. Both are required (red-team finding #1).
+ *   handles the read side. Both are required.
  * - **VI prose only.** English is a translation; its drift is tracked separately
  *   by Gate 5 as a warning. Invalidating a human's verification because a
  *   translation lagged would punish the wrong thing.

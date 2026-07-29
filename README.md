@@ -126,8 +126,18 @@ Worth revisiting with real content, since it trades recall against precision.
 
 ## Deployment
 
+Target: **<https://cloud.khuong.dev>**
+
 Vercel, via `.github/workflows/deploy.yml` on push to `main`. Requires
 `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as repository secrets.
 
 Vercel is chosen because it runs Next middleware natively — see the
 `output: 'export'` note above.
+
+Two things Phase 7 must keep consistent with the code as it already stands:
+
+- `hreflang="x-default"` points at **EN**, matching the unmatched-`Accept-Language`
+  fallback in `lib/negotiate-locale.ts`.
+- The sitemap lists **only** `doc-verified` and `field-tested` pages. Drafts stay
+  `noindex` and out of the sitemap — that is the whole defence described in
+  invariant 5 above, and it is what keeps this content off the domain's reputation.

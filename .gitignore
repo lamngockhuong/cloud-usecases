@@ -43,5 +43,10 @@ next-env.d.ts
 # fumadocs-mdx generated content bindings (rebuilt by the postinstall script)
 /.source/
 
+# Working artefacts: implementation plans, research reports, delivery evidence.
+# Kept local deliberately — this repository is public, and these are notes about how
+# the work was done rather than part of the product.
+/plans/
+
 # tsgo / native compiler cache
 /.tsimp/

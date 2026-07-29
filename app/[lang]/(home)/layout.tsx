@@ -7,7 +7,7 @@ import { resolveLanguage } from '@/lib/resolve-language';
  * /compare, /incubator.
  *
  * `(home)` is a route group, so it contributes nothing to the URL — these pages
- * still live at `/{lang}/explore` etc. exactly as the blueprint specifies. The
+ * still live at `/{lang}/explore` etc. exactly as intended. The
  * group exists only so all shell routes share this one header with the docs
  * subtree instead of each rebuilding it.
  */

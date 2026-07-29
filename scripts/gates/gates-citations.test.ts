@@ -81,7 +81,7 @@ describe('Gate 3 — citations (network)', () => {
   });
 
   /**
-   * The blueprint assumed a hallucinated URL 404s. `docs.aws.amazon.com` does not — it
+   * The original design assumed a hallucinated URL 404s. `docs.aws.amazon.com` does not — it
    * returns 200 from the section index. AWS is the most-cited host in this project, so
    * without soft-404 detection the gate would accept invented AWS citations.
    */

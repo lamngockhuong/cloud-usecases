@@ -16,7 +16,7 @@ import { readDataFiles } from '@/scripts/gates/read-data-files';
  *
  * `previouslyVerified: true` is what keeps this gate from deadlocking with Gate 6.
  * Without it, fixing a typo on two verified pages could push the draft count past the
- * ratio and make the typo fix itself unmergeable. See red-team finding #3.
+ * ratio and make the typo fix itself unmergeable.
  *
  * Recovery is `pnpm gates:fix-hash <slug>` — but only AFTER re-reading the sources.
  * Running it to turn CI green without re-verifying defeats the whole system.

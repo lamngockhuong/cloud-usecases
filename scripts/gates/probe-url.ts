@@ -18,7 +18,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /**
  * Detect a SOFT 404 — a nonexistent page answered with HTTP 200.
  *
- * This closes a real hole in the blueprint's reasoning. It assumed "a hallucinated URL
+ * This closes a real hole in the original design's reasoning. It assumed "a hallucinated URL
  * almost always 404s", but that is FALSE for the most-cited host in this project.
  * Measured 2026-07-29:
  *
