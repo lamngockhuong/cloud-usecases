@@ -1,0 +1,127 @@
+{
+  "slug": "serverless-image-pipeline",
+  "provider": "aws",
+  "difficulty": "intermediate",
+  "tags": [
+    "serverless",
+    "media",
+    "event-driven",
+    "s3",
+    "lambda"
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "n1",
+        "serviceId": "aws-s3",
+        "position": {
+          "x": 0,
+          "y": 120
+        }
+      },
+      {
+        "id": "n2",
+        "serviceId": "aws-lambda",
+        "position": {
+          "x": 260,
+          "y": 120
+        }
+      },
+      {
+        "id": "n3",
+        "serviceId": "aws-s3",
+        "position": {
+          "x": 520,
+          "y": 120
+        }
+      },
+      {
+        "id": "n4",
+        "serviceId": "aws-cloudfront",
+        "position": {
+          "x": 780,
+          "y": 120
+        }
+      },
+      {
+        "id": "n5",
+        "serviceId": "aws-sqs",
+        "position": {
+          "x": 260,
+          "y": 300
+        }
+      },
+      {
+        "id": "n6",
+        "serviceId": "aws-cloudwatch-logs",
+        "position": {
+          "x": 260,
+          "y": -60
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "protocol": "S3 Event Notification",
+        "payload": "s3:ObjectCreated:Put",
+        "citation": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html"
+      },
+      {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "protocol": "S3 PutObject via AWS SDK",
+        "payload": "Resized JPEG/WebP derivatives",
+        "citation": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html"
+      },
+      {
+        "id": "e3",
+        "from": "n3",
+        "to": "n4",
+        "protocol": "CloudFront origin fetch signed with origin access control (OAC)",
+        "payload": "GetObject on cache miss",
+        "citation": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+      },
+      {
+        "id": "e4",
+        "from": "n2",
+        "to": "n5",
+        "protocol": "Lambda asynchronous on-failure destination",
+        "payload": "Invocation record JSON with condition RetriesExhausted",
+        "citation": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html"
+      },
+      {
+        "id": "e5",
+        "from": "n2",
+        "to": "n6",
+        "protocol": "Automatic log stream from the Lambda execution environment",
+        "payload": "stdout, stderr and per-invocation REPORT lines",
+        "citation": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html"
+      }
+    ]
+  },
+  "cost": {
+    "assumptions": "10,000 source images per month, 2 MB average, each producing 3 derivatives totalling roughly 0.5 MB. Lambda at 1,024 MB for about 2 s per image. Derivative storage grows to about 15 GB in the first year; source retention 20 GB. CDN egress 50 GB/month at a 90% cache hit rate. Figures are computed from the published unit prices on the cited AWS pricing pages (S3, Lambda, CloudFront, SQS and CloudWatch), NOT taken from a saved AWS Pricing Calculator estimate, and exclude the AWS Free Tier. Treat as an order-of-magnitude guide: egress dominates, and a lower cache hit rate moves the total more than any other single assumption.",
+    "monthlyEstimateUsd": 6.2,
+    "citation": "https://aws.amazon.com/s3/pricing/"
+  },
+  "iac": null,
+  "provenance": {
+    "generator": null,
+    "model": null,
+    "generatedAt": null,
+    "handAuthored": true
+  },
+  "verification": {
+    "status": "doc-verified",
+    "verifiedBy": "lamngockhuong",
+    "verifiedAt": "2026-07-29",
+    "fieldTestedAt": null,
+    "observedCost": null,
+    "previouslyVerified": false,
+    "verifiedHash": "sha256:a421aca5ec1ec6ef0c821590b7a6df276d628254baeb6e20d20162339ec3c36e"
+  }
+}

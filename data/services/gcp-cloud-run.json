@@ -1,0 +1,28 @@
+{
+  "id": "gcp-cloud-run",
+  "provider": "gcp",
+  "name": "Google Cloud Run",
+  "category": "compute-serverless",
+  "summary": "Runs a container in response to requests or events, scaling to zero when idle. Google Cloud's closest counterpart to Lambda, with a container rather than a function as the unit of deployment.",
+  "equivalents": [
+    {
+      "serviceId": "aws-lambda",
+      "caveat": "Cloud Run's request timeout reaches 60 minutes (3,600 seconds) against Lambda's hard 900-second ceiling, and it deploys a container image rather than a zip of function code — so work that Lambda forces you to split into orchestrated steps often stays a single Cloud Run request.",
+      "citation": "https://docs.cloud.google.com/run/docs/configuring/request-timeout"
+    }
+  ],
+  "limits": [
+    {
+      "claim": "Request timeout defaults to 5 minutes (300 seconds) and can be extended up to 60 minutes (3,600 seconds)",
+      "citation": "https://docs.cloud.google.com/run/docs/configuring/request-timeout"
+    }
+  ],
+  "pricingModel": {
+    "summary": "Per vCPU-second and GiB-second of allocated resources plus per-request charges, billed only while a container instance is handling requests under the default request-based model. Instance-based billing charges for the whole instance lifetime instead.",
+    "citation": "https://cloud.google.com/run/pricing"
+  },
+  "citations": [
+    "https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run",
+    "https://docs.cloud.google.com/run/docs/configuring/request-timeout"
+  ]
+}

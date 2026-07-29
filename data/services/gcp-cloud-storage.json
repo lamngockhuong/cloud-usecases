@@ -1,0 +1,41 @@
+{
+  "id": "gcp-cloud-storage",
+  "provider": "gcp",
+  "name": "Google Cloud Storage",
+  "category": "storage-object",
+  "summary": "Google Cloud's object storage, addressed by bucket and object name. The direct counterpart to S3 for uploads, backups and static assets.",
+  "equivalents": [
+    {
+      "serviceId": "aws-s3",
+      "caveat": "Cloud Storage IAM changes are only eventually consistent — granting or revoking access typically takes about a minute to take effect, as does recreating a deleted bucket. Object read-after-write itself is strongly consistent, so the surprise lands on permission changes, not data.",
+      "citation": "https://docs.cloud.google.com/storage/docs/consistency"
+    }
+  ],
+  "limits": [
+    {
+      "claim": "Maximum size of a single object is 5 TiB, across all write methods including resumable uploads and composition",
+      "citation": "https://docs.cloud.google.com/storage/quotas"
+    },
+    {
+      "claim": "Object names in a flat-namespace bucket are limited to 1,024 bytes UTF-8 encoded",
+      "citation": "https://docs.cloud.google.com/storage/quotas"
+    },
+    {
+      "claim": "Strong global consistency is guaranteed for object read-after-write, read-after-metadata-update, read-after-delete, and object and bucket listing",
+      "citation": "https://docs.cloud.google.com/storage/docs/consistency"
+    },
+    {
+      "claim": "Granting or revoking access to resources, and recreating buckets after deletion, are eventually consistent and typically take about a minute",
+      "citation": "https://docs.cloud.google.com/storage/docs/consistency"
+    }
+  ],
+  "pricingModel": {
+    "summary": "Per-GB-month of stored data, varying by storage class and bucket location, plus per-operation charges and network egress. Operations are priced by class rather than by individual API name, so the rate depends on which class an operation falls into.",
+    "citation": "https://cloud.google.com/storage/pricing"
+  },
+  "citations": [
+    "https://docs.cloud.google.com/storage/docs/introduction",
+    "https://docs.cloud.google.com/storage/docs/consistency",
+    "https://docs.cloud.google.com/storage/quotas"
+  ]
+}

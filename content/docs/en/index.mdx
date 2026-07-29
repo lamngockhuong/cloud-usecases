@@ -1,0 +1,18 @@
+---
+title: Use cases
+description: A library of verified cloud architectures, built from a real service catalog.
+---
+
+Every use case here has three parts: an architecture graph built from a **real
+service catalog**, an analysis of the **trade-offs**, and **a citation on every
+figure** pointing at official vendor documentation.
+
+Pages a human has checked against the source documentation carry the
+`doc-verified` status. Unverified drafts live at [/incubator](/en/incubator) and are
+not indexed.
+
+## Index
+
+- [Serverless image pipeline on AWS](/en/usecases/serverless-image-pipeline) —
+  S3 → Lambda → S3 → CloudFront, including the infinite-loop trap you hit by
+  reusing one bucket.
