@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+/*
+ * Required. Tailwind 4 does not scan node_modules by default, so without this
+ * line Fumadocs' compiled classes are never seen and the entire docs UI renders
+ * unstyled. Path is relative to THIS stylesheet.
+ */
+@source '../node_modules/fumadocs-ui/dist/**/*.js';
+
+/*
+ * THE shared design token set — one block, consumed by both the hand-built shell
+ * pages and the Fumadocs docs pages.
+ *
+ * Tailwind 4 is CSS-first: there is no tailwind.config.js. Because the Fumadocs
+ * preset is imported above, redefining its variables here overrides them for the
+ * docs UI too. That is the whole mechanism — no bridging config, no second theme
+ * system to keep in sync.
+ *
+ * Changing a value here must visibly move both a shell page and a docs page.
+ * That check is the proof the two surfaces share one theme (phase-01 step 13).
+ */
+@theme {
+  /* Typography — set from next/font in app/[lang]/layout.tsx.
+     Be Vietnamese Pro is chosen for full Vietnamese diacritic coverage. */
+  --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Brand ramp — cloud-neutral blue, deliberately not any one vendor's colour.
+     The site compares AWS/GCP/Azure; leaning on orange, blue-red or azure would
+     read as an allegiance. */
+  --color-brand-50: oklch(0.97 0.014 254);
+  --color-brand-100: oklch(0.93 0.032 254);
+  --color-brand-200: oklch(0.87 0.06 254);
+  --color-brand-300: oklch(0.79 0.096 254);
+  --color-brand-400: oklch(0.7 0.14 254);
+  --color-brand-500: oklch(0.62 0.18 254);
+  --color-brand-600: oklch(0.54 0.19 254);
+  --color-brand-700: oklch(0.46 0.17 254);
+  --color-brand-800: oklch(0.39 0.14 254);
+  --color-brand-900: oklch(0.33 0.11 254);
+
+  /* Fumadocs preset overrides — same names the preset defines, so the docs
+     subtree picks these up rather than its defaults. */
+  --color-fd-primary: var(--color-brand-600);
+  --color-fd-accent: var(--color-brand-100);
+  --color-fd-accent-foreground: var(--color-brand-900);
+  --color-fd-ring: var(--color-brand-500);
+
+  /* Graph canvas (Phase 4) */
+  --spacing-graph-node-w: 12rem;
+  --radius-graph-node: 0.5rem;
+}
+
+/*
+ * `static` — emit these variables ALWAYS, even when no utility class references
+ * them.
+ *
+ * A plain `@theme` block is tree-shaken: Tailwind 4 only outputs tokens it sees
+ * used in a class name. These two groups are read at RUNTIME instead — the Phase
+ * 4 React Flow graph colours nodes by provider and the verification badges
+ * colour by state, both by looking up `var(--color-provider-*)` /
+ * `var(--color-state-*)` from JS rather than composing a static class name.
+ * Under a plain `@theme` those variables resolve to nothing and every node
+ * renders uncoloured.
+ */
+@theme static {
+  /* Provider accents — provider badges, chips and graph node borders ONLY,
+     never page chrome. Deliberately not any single vendor's brand colour. */
+  --color-provider-aws: oklch(0.7 0.16 55);
+  --color-provider-gcp: oklch(0.63 0.18 258);
+  --color-provider-azure: oklch(0.62 0.16 233);
+
+  /* Verification states — the visual vocabulary of the trust model.
+     draft / doc-verified / field-tested must differ at a glance. */
+  --color-state-draft: oklch(0.68 0.13 78);
+  --color-state-doc-verified: oklch(0.62 0.14 155);
+  --color-state-field-tested: oklch(0.55 0.16 168);
+}
+
+/*
+ * Dark-mode brand adjustments. Fumadocs drives dark mode with the `.dark` class
+ * via next-themes, so shell and docs stay in step automatically.
+ */
+.dark {
+  --color-fd-primary: var(--color-brand-400);
+  --color-fd-accent: var(--color-brand-900);
+  --color-fd-accent-foreground: var(--color-brand-100);
+}
+
+/*
+ * Vietnamese diacritics sit tall (ế ữ ợ ẫ). The default line-height crowds
+ * stacked tone marks against descenders on the line above, so prose gets a
+ * little more room. This is a legibility fix for the primary content language,
+ * not a stylistic preference.
+ */
+:lang(vi) {
+  line-height: 1.7;
+}
