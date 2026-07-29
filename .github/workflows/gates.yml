@@ -1,0 +1,65 @@
+name: Gates
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+concurrency:
+  group: gates-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      # `pull_request`, NOT `pull_request_target`. Fork PRs run untrusted content and
+      # (with the schema loaders) untrusted-adjacent code; `pull_request_target` would
+      # hand them the repository secrets.
+      - uses: actions/checkout@v6
+
+      # Resolves pnpm from the `packageManager` field so CI and local cannot drift.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # Fails on a stale lockfile rather than silently resolving different versions.
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      # Includes the CRLF/LF hash test and the gate self-tests. If these fail, the
+      # gates below cannot be trusted, so they run first.
+      - name: Unit tests
+        run: pnpm test
+
+      # Cache the link-check results between runs so steady-state PRs probe very few
+      # URLs. The committed .cache/link-check.json is the floor; this layers recent
+      # results on top.
+      - name: Restore link-check cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/link-check.json
+          key: link-check-${{ github.run_id }}
+          restore-keys: |
+            link-check-
+
+      # Gates run WITHOUT auto-demotion in CI. Rewriting files during a CI run would
+      # produce changes nobody committed; the gate still reports the mismatch and
+      # fails, and the author runs `pnpm gates:fix-hash` locally after re-verifying.
+      - name: Content truth gates
+        run: pnpm gates -- --no-demote
+
+      - name: Build
+        run: pnpm build

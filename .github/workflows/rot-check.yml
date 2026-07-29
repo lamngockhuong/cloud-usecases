@@ -1,0 +1,69 @@
+name: Rot check
+
+# Vendor documentation moves and cost pages change. Without this, a citation that
+# quietly 404s months from now would erode reader trust silently — the exact failure
+# the citation gate exists to prevent.
+on:
+  schedule:
+    # 03:17 UTC on the 1st. Off-peak, and an odd minute so it does not pile onto the
+    # top-of-hour crowd hammering the same vendor docs.
+    - cron: '17 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # Only what is needed to file the report. No write access to code.
+  issues: write
+
+jobs:
+  rot-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Gates 3 and 4 only, cache fully bypassed — the point is to re-check the
+      # outside world, so a cached "it was fine 20 days ago" is worthless here.
+      # --no-demote because a scheduled run must not rewrite committed files.
+      - name: Gates 3 and 4 (cache bypassed)
+        id: rot
+        run: pnpm gates:rot-check -- --no-demote 2>&1 | tee rot-check.log
+
+      # A red scheduled run nobody is watching is the same as no check at all, so
+      # failure opens an issue.
+      - name: Open an issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let log = '';
+            try { log = fs.readFileSync('rot-check.log', 'utf8'); } catch {}
+
+            const today = new Date().toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Rot check failed (${today})`,
+              labels: ['content-rot'],
+              body: [
+                'The monthly rot check found a problem. Either a cited vendor page moved or was',
+                'removed, or a verified page no longer matches its `verifiedHash`.',
+                '',
+                '**A 4xx or soft-404 citation means the claim has lost its source.** Find the new',
+                'page for that claim, or remove the claim. Do not just delete the citation.',
+                '',
+                `[Run log](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`,
+                '',
+                '```',
+                log.slice(-8000),
+                '```',
+              ].join('\n'),
+            });
