@@ -1,0 +1,122 @@
+{
+  "https://aws.amazon.com/cloudfront/pricing/": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://aws.amazon.com/cloudwatch/pricing/": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://aws.amazon.com/lambda/pricing/": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://aws.amazon.com/s3/pricing/": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://aws.amazon.com/sqs/pricing/": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://azure.microsoft.com/en-us/pricing/details/storage/blobs/": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://cloud.google.com/run/pricing": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://cloud.google.com/storage/pricing": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch_limits_cwl.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.cloud.google.com/run/docs/configuring/request-timeout": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.cloud.google.com/storage/docs/consistency": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.cloud.google.com/storage/docs/introduction": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://docs.cloud.google.com/storage/quotas": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://learn.microsoft.com/en-us/azure/storage/blobs/scalability-targets": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  },
+  "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction": {
+    "status": 200,
+    "checkedAt": "2026-07-29T06:44:44.592Z"
+  }
+}

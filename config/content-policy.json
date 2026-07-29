@@ -1,0 +1,25 @@
+{
+  "$comment": [
+    "The draft:verified brake. A social mechanism implemented as code — the human",
+    "verifier is the bottleneck, and this is what stops the AI pipeline outrunning them.",
+    "",
+    "It only works if the ratio is RESPECTED rather than raised. Raising it must be a",
+    "visible, reviewable diff in this committed file — never an env var, never a CLI flag.",
+    "If you are about to raise this number to make CI green, that is the brake working."
+  ],
+  "maxDraftToVerifiedRatio": 2,
+  "linkCheck": {
+    "$comment": [
+      "cacheMaxAgeDays — skip re-checking a URL verified within this window on PR runs.",
+      "The monthly rot-check ignores the cache entirely.",
+      "",
+      "timeoutMs is 10s, not 20s: measured latencies across the real citation set run from",
+      "60ms (docs.aws) to 5.1s worst case, so 10s is already ~2x the observed worst and the",
+      "extra 10s only ever bought a longer hang. Worst case per URL is timeoutMs x (retries+1)",
+      "plus backoff, so 20s meant a single dead host could pin a run for minutes."
+    ],
+    "cacheMaxAgeDays": 30,
+    "retries": 3,
+    "timeoutMs": 10000
+  }
+}
