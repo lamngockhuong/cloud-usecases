@@ -1,0 +1,9 @@
+# sharp — Next.js image optimization (native binary, official dependency)
+# unrs-resolver — eslint module resolution (native binary, via eslint-config-next)
+# Both are first-party build scripts for tooling already in the stack; approving
+# them explicitly keeps `pnpm install --frozen-lockfile` from failing in CI.
+# esbuild — bundles the MDX content pipeline (native binary, via fumadocs-mdx)
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
