@@ -1,0 +1,29 @@
+# Normalize line endings to LF in the repository.
+#
+# This is load-bearing, not cosmetic: `verifiedHash` (lib/schema/verification.ts)
+# is a sha256 over use-case JSON + VI prose. Development happens on Windows and
+# CI runs on Linux, so without normalization the same content hashes differently
+# in each environment and the verification gate fails on every file in CI while
+# passing locally. See plans/.../red-team-findings.md finding #1.
+* text=auto eol=lf
+
+# Lockfiles and generated content: LF, never touched by translation.
+pnpm-lock.yaml text eol=lf
+*.json text eol=lf
+*.mdx text eol=lf
+*.md text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+
+# Binary assets must never be line-ending translated.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
