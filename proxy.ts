@@ -42,5 +42,9 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
 export const config = {
   // `api` is excluded so app/api/search/route.ts is never treated as a
   // localized page — inside the locale rewrite it breaks Orama search.
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
+  // `sitemap.xml`/`robots.txt` (phase 05, `app/sitemap.ts` + `app/robots.ts`)
+  // need the same exclusion: both live at the un-prefixed `app/` root, and
+  // without it this middleware 307s them to `/en/sitemap.xml` — a path that
+  // does not exist — 404ing both in production.
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)'],
 };

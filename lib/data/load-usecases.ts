@@ -5,6 +5,7 @@ import type { Service } from '@/lib/schema/service';
 import { loadServices, type LoadedServices } from '@/lib/data/load-services';
 import { suggestClosest } from '@/lib/data/suggest-closest';
 import { formatZodIssues } from '@/lib/data/format-issues';
+import { isUseCaseIndexable } from '@/lib/data/indexable-pages';
 
 const USECASES_DIR = ['data', 'usecases'] as const;
 
@@ -17,7 +18,26 @@ export interface ResolvedUseCase {
 
 export interface LoadedUseCases {
   bySlug: Map<string, ResolvedUseCase>;
+  /**
+   * EVERY use case, drafts included. Only surfaces that deliberately show
+   * unverified content may use this — `/incubator` is the one that must.
+   */
   all: ResolvedUseCase[];
+  /**
+   * The subset allowed to reach readers indexed, per architecture invariant #5.
+   *
+   * Derived here rather than left to each consumer because the alternative was
+   * tried and failed: with only `all` available, every surface had to REMEMBER
+   * to filter, and `/explore` — added in the same change set that wired the
+   * predicate everywhere else — did not. It rendered draft titles, node role
+   * labels and edge payloads at `/{lang}/explore`, a URL listed in the sitemap
+   * and carrying no `noindex`. A draft's own `noindex` cannot help there,
+   * because the content is on a different URL.
+   *
+   * Naming the two sets at the boundary makes the safe one the one a new
+   * surface reaches for, and makes choosing the unsafe one a visible decision.
+   */
+  indexable: ResolvedUseCase[];
 }
 
 /**
@@ -45,6 +65,7 @@ export async function loadUseCases(
 
   const bySlug = new Map<string, ResolvedUseCase>();
   const all: ResolvedUseCase[] = [];
+  const indexable: ResolvedUseCase[] = [];
 
   for (const entry of entries) {
     const relative = path.join(...USECASES_DIR, entry);
@@ -104,7 +125,8 @@ export async function loadUseCases(
     const resolved: ResolvedUseCase = { useCase, servicesByNodeId };
     bySlug.set(useCase.slug, resolved);
     all.push(resolved);
+    if (isUseCaseIndexable(resolved)) indexable.push(resolved);
   }
 
-  return { bySlug, all };
+  return { bySlug, all, indexable };
 }

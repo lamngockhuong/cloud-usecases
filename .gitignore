@@ -48,5 +48,11 @@ next-env.d.ts
 # the work was done rather than part of the product.
 /plans/
 
+# Same reasoning, for agent state: per-machine tool permissions and accumulated
+# agent notes. Scoped rather than ignoring all of `/.claude/`, so a deliberately
+# SHARED `.claude/settings.json` can still be committed if the project ever wants one.
+/.claude/settings.local.json
+/.claude/agent-memory/
+
 # tsgo / native compiler cache
 /.tsimp/

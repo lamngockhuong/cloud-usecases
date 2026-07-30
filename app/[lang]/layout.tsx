@@ -5,6 +5,7 @@ import { RootProvider } from 'fumadocs-ui/provider/next';
 import { i18n, type Language } from '@/lib/i18n';
 import { i18nUIProvider } from '@/lib/i18n-ui';
 import { resolveLanguage } from '@/lib/resolve-language';
+import { SITE_ORIGIN } from '@/lib/data/sitemap-entries';
 
 /**
  * Be Vietnam Pro is chosen for full Vietnamese diacritic coverage — the
@@ -26,6 +27,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  // Without this, Next emits relative `alternates`/OG URLs and logs a build
+  // warning — the sitemap needs absolute URLs regardless (README Phase 7).
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: 'Cloud Use-Case Library',
     template: '%s · Cloud Use-Case Library',
