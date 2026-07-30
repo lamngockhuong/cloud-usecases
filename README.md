@@ -31,6 +31,12 @@ Breaking any of these breaks the design, not just a test:
    Vietnamese prose; a mismatch forces `draft` and `noindex`.
 5. Only verified pages are indexed. Drafts live at `/incubator`, `noindex`, out of
    the sitemap — the sole defence against a domain-wide scaled-content-abuse penalty.
+   **Enforced**, not just documented: `lib/data/indexable-pages.ts` is the single
+   definition of "indexable", and every publication decision — use-case
+   `generateMetadata`'s robots directive, the search index, `/incubator`, the
+   sitemap — calls it rather than re-deriving the check. An unresolvable `dataRef`
+   fails closed (treated as not indexable); a page with no `dataRef` at all (it is
+   not a use case) is indexable.
 6. `draft ≤ 2 × verified`, enforced in CI, because the human verifier is the
    bottleneck.
 
@@ -55,11 +61,13 @@ Then open <http://localhost:3000> — `/` redirects by `Accept-Language`.
 | Path | Source | Status |
 | --- | --- | --- |
 | `/{lang}` | `app/[lang]/(home)/page.tsx` | Live |
-| `/{lang}/usecases/**` | `content/docs/{lang}/` via Fumadocs | Live (placeholder content) |
-| `/{lang}/explore` | Interactive graph | Phase 4 |
-| `/{lang}/services`, `/{lang}/services/[id]` | Service catalog | Phase 4 |
-| `/{lang}/compare` | Cross-provider mapping | Phase 4 |
-| `/{lang}/incubator` | Draft index (`noindex` already set) | Phase 5 |
+| `/{lang}/usecases/**` | `content/docs/{lang}/` via Fumadocs | Live (1 verified use case today) |
+| `/{lang}/explore` | Interactive `@xyflow/react` architecture graph | Live |
+| `/{lang}/services`, `/{lang}/services/[id]` | Service catalog, grouped by category | Live (8 catalogued services, 16 detail pages) |
+| `/{lang}/compare` | Cross-provider capability matrix | Live |
+| `/{lang}/incubator` | Draft index (`noindex`); never-verified vs demoted, 0 drafts today | Live |
+| `/sitemap.xml` | `app/sitemap.ts` | Live |
+| `/robots.txt` | `app/robots.ts` | Live |
 
 ## Things that will bite you
 
@@ -69,6 +77,9 @@ These are load-bearing and non-obvious:
   the name wrong produces silent 404s on locale paths rather than an error.
 - **`app/api/search/route.ts` must stay outside `app/[lang]/`.** Inside, it resolves
   as a localized page and search breaks.
+- **`proxy.ts`'s matcher excludes `sitemap.xml` and `robots.txt`.** Without that
+  negative lookahead, the i18n middleware 307-redirects both to `/en/...` and they
+  404 in production instead of serving.
 - **Never set `output: 'export'`.** Static export cannot run middleware, and i18n
   routing depends on it. The symptom is locale paths 404ing in production only.
 - **`.gitattributes` normalizes to LF, and that matters.** `verifiedHash` is a
@@ -154,12 +165,16 @@ The monthly `rot-check` covers the other direction — content that was valid at
 time but whose cited vendor pages have since moved. It opens an issue rather than
 redeploying, since nothing has changed on `main`.
 
-### Phase 7 obligations
+### Sitemap and hreflang
 
-Two things Phase 7 must keep consistent with the code as it already stands:
+`app/sitemap.ts` and `app/robots.ts` keep two things consistent with the rest of the
+code:
 
 - `hreflang="x-default"` points at **EN**, matching the unmatched-`Accept-Language`
-  fallback in `lib/negotiate-locale.ts`.
-- The sitemap lists **only** `doc-verified` and `field-tested` pages. Drafts stay
-  `noindex` and out of the sitemap — that is the whole defence described in
-  invariant 5 above, and it is what keeps this content off the domain's reputation.
+  fallback in `lib/negotiate-locale.ts` (`lib/data/sitemap-entries.ts` builds every
+  entry's `alternates.languages` from the same constant, so the two can't drift).
+- The sitemap lists **only** `doc-verified` and `field-tested` use-case pages, via
+  `resolveIndexability` (`lib/data/indexable-pages.ts`) — never a second definition
+  of "indexable". Drafts stay `noindex` and out of the sitemap; `/incubator` itself
+  is disallowed in `robots.txt`. That is the whole defence described in invariant 5
+  above, and it is what keeps this content off the domain's reputation.
