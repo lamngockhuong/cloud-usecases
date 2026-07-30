@@ -36,12 +36,19 @@ export function isIndexable(status: VerificationStatus): boolean {
  * Same predicate, for callers holding an unvalidated `string | undefined` — which is
  * every gate, since they read raw JSON rather than schema-parsed data.
  *
- * TODO(phase-5/7): `isIndexable` itself still has no consumer. Draft pages will live
- * at `/{lang}/usecases/<slug>` and `generateMetadata` there emits no robots
- * directive, while the search route indexes every page with no status filter. Wiring
- * both to this predicate is what actually delivers architecture invariant #5 — today
- * the only real `noindex` is hardcoded on `/incubator`, the one route that will never
- * hold content.
+ * `isIndexable` itself is consumed by `lib/data/indexable-pages.ts`, which exposes
+ * two shapes of the same rule: `isUseCaseIndexable(resolved)` for callers holding
+ * a use case, and `resolveIndexability(page, bySlug)` for callers holding a docs
+ * page whose `dataRef` may be absent or dangling. Everything that decides whether
+ * content reaches a reader indexed goes through one of those two.
+ *
+ * Do NOT count the consumers here. An earlier version of this comment said "all
+ * FOUR publication decisions" and was already wrong when written: `/explore`
+ * rendered draft graphs on a sitemapped URL, making it a fifth. A fixed number in
+ * a comment invites exactly that error, because the next surface is added
+ * somewhere else. The structural answer is `loadUseCases()` returning a derived
+ * `indexable` list alongside `all`, so a new surface must NAME which set it wants
+ * instead of getting the unsafe one by default.
  */
 export function isVerifiedStatus(status: string | undefined): boolean {
   return status !== undefined && (INDEXABLE_STATUSES as readonly string[]).includes(status);

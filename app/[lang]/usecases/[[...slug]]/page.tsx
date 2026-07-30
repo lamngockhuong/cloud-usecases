@@ -4,6 +4,9 @@ import { DocsPage, DocsBody, DocsTitle, DocsDescription } from 'fumadocs-ui/page
 import { source } from '@/lib/source';
 import { getMDXComponents } from '@/mdx-components';
 import { resolveLanguage } from '@/lib/resolve-language';
+import { loadUseCases } from '@/lib/data/load-usecases';
+import { resolveIndexability } from '@/lib/data/indexable-pages';
+import { buildAlternateLanguages, SITE_ORIGIN } from '@/lib/data/sitemap-entries';
 
 interface PageParams {
   slug?: string[];
@@ -40,8 +43,22 @@ export async function generateMetadata(props: {
   const page = source.getPage(slug, resolveLanguage(rawLang));
   if (!page) notFound();
 
+  // Invariant #5: a draft use case must never reach a search engine. The page
+  // itself is still reachable by URL (that's what `/incubator` links to) —
+  // `noindex` is about the index, not about access. See `indexable-pages.ts`.
+  const { bySlug } = await loadUseCases();
+  const { indexable } = resolveIndexability(page, bySlug);
+
+  // Requirement 5: `hreflang="x-default"` -> EN, matching the unmatched-
+  // `Accept-Language` fallback in `negotiate-locale.ts`. Built by the same
+  // helper `app/sitemap.ts` uses, so a page's own `<head>` and the sitemap
+  // never disagree about this page's alternates.
+  const path = slug && slug.length > 0 ? `usecases/${slug.join('/')}` : 'usecases';
+
   return {
     title: page.data.title,
     description: page.data.description,
+    alternates: { languages: buildAlternateLanguages(SITE_ORIGIN, path) },
+    ...(indexable ? {} : { robots: { index: false, follow: false } }),
   };
 }
